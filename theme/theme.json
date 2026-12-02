@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1280px"
+    },
+    "color": {
+      "palette": [
+        { "slug": "ink", "color": "#000000", "name": "Nero" },
+        { "slug": "paper", "color": "#ffffff", "name": "Bianco" },
+        { "slug": "association-green", "color": "#2f9767", "name": "Verde Associazione" },
+        { "slug": "to-play-green", "color": "#75b94e", "name": "Verde To Play" },
+        { "slug": "to-play-petrol", "color": "#073e50", "name": "Petrolio To Play" },
+        { "slug": "to-play-pink", "color": "#c57eb4", "name": "Rosa To Play" },
+        { "slug": "to-play-orange", "color": "#e95b1d", "name": "Arancio To Play" },
+        { "slug": "to-play-burgundy", "color": "#660e34", "name": "Bordeaux To Play" },
+        { "slug": "to-play-yellow", "color": "#f0e047", "name": "Giallo To Play" },
+        { "slug": "to-play-blue", "color": "#3a5ba7", "name": "Blu To Play" },
+        { "slug": "festival-turquoise", "color": "#209db1", "name": "Turchese Festival" },
+        { "slug": "festival-orange", "color": "#f49639", "name": "Arancio Festival" },
+        { "slug": "festival-red", "color": "#e63940", "name": "Rosso Festival" },
+        { "slug": "erasmus-blue", "color": "#4f8ef7", "name": "Blu Erasmus+" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "Helvetica, \"Helvetica Neue\", Arial, sans-serif",
+          "slug": "body",
+          "name": "Testo (Helvetica)"
+        },
+        {
+          "fontFamily": "\"Liberation Sans\", sans-serif",
+          "slug": "heading",
+          "name": "Titoli (Liberation Sans)"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "em", "rem", "%", "vw" ]
+    }
+  }
+}

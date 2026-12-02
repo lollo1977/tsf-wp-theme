@@ -1,0 +1,49 @@
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: mockup-local
+      MARIADB_ROOT_PASSWORD: mockup-root-local
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WORDPRESS_PORT:-8085}:80"
+    environment: &wordpress
+      TSF_LOCAL_PASSWORDLESS: "1"
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: mockup-local
+      WORDPRESS_PORT: ${WORDPRESS_PORT:-8085}
+    volumes:
+      - wordpress:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/tagliate:ro
+      - ./dev/local-login.php:/var/www/html/wp-content/mu-plugins/tsf-local-login.php:ro
+  setup:
+    image: wordpress:cli-php8.3
+    user: "33:33"
+    depends_on:
+      - wordpress
+    environment: *wordpress
+    volumes:
+      - wordpress:/var/www/html
+      - ./theme:/var/www/html/wp-content/themes/tagliate:ro
+      - ./dev:/opt/tsf-dev:ro
+    entrypoint: ["/bin/sh", "/opt/tsf-dev/setup.sh"]
+volumes:
+  database:
+  wordpress:

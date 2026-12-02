@@ -1,0 +1,160 @@
+// Local development seed.
+[
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>Nella primavera del 2013, un gruppo di educatori, cuoche e animatori della casa colonica Don Angelo Genta dà vita a Tagliate Senza Frontiere. L’amicizia maturata in quell’esperienza diventa il punto di partenza per iniziative di volontariato a Valleggia.</p><h2>Fonte</h2><ul><li><a href=\"https://www.quilianonline.it/frazioni/valleggia/amicizia-senza-frontiere/\">Quilianonline</a></li></ul>",
+    "post_title": "Come è nata l’associazione",
+    "post_excerpt": "Nel 2013 un gruppo di educatori, cuoche e animatori porta a Valleggia un’amicizia nata alla casa colonica Don Angelo Genta.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "come-e-nata-lassociazione",
+    "menu_order": -2,
+    "post_type": "post",
+    "categories": [
+      "associazione"
+    ],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>Le attività dell’associazione coinvolgono abitanti di Quiliano e la parrocchia di Valleggia. Il gioco è uno dei modi in cui persone di età diverse si incontrano, insieme alle iniziative culturali, di studio e di ricerca.</p><h2>Fonte</h2><ul><li><a href=\"https://www.quilianonline.it/frazioni/valleggia/amicizia-senza-frontiere/\">Quilianonline</a></li></ul>",
+    "post_title": "Il gioco tra generazioni",
+    "post_excerpt": "Giochi e iniziative culturali fanno incontrare gli abitanti di Quiliano e la parrocchia di Valleggia.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "il-gioco-tra-generazioni",
+    "menu_order": -1,
+    "post_type": "post",
+    "categories": [
+      "associazione"
+    ],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>Il 21 giugno 2026, nel cortile dell’ex Casa di Riposo San Giuseppe, i giovani di Tagliate Senza Frontiere presentano To Play alla comunità. Lo spazio nasce per lo studio, il lavoro condiviso e le attività di cittadini e associazioni.</p><h2>Fonte</h2><ul><li><a href=\"https://www.quilianonline.it/video/a-valleggia-nasce-to-play-laboratorio-di-comunita/\">Quilianonline</a></li></ul>",
+    "post_title": "L’inaugurazione di To Play",
+    "post_excerpt": "I giovani dell’associazione inaugurano To Play, il nuovo spazio di aggregazione a Valleggia.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "linaugurazione-di-to-play",
+    "menu_order": -1,
+    "post_type": "post",
+    "categories": [
+      "to-play"
+    ],
+    "period": "21 giugno 2026"
+  },
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>Nell’estate del 2025, i ragazzi dei centri estivi partecipano ai laboratori per ideare loghi, adesivi e locandine. Tra novembre e febbraio, associazioni, comitati e cittadini si incontrano per discutere come usare gli spazi.</p><h2>Fonte</h2><ul><li><a href=\"https://www.quilianonline.it/video/a-valleggia-nasce-to-play-laboratorio-di-comunita/\">Quilianonline</a></li></ul>",
+    "post_title": "Uno spazio progettato insieme",
+    "post_excerpt": "I ragazzi dei centri estivi disegnano loghi e locandine. Poi cittadini e associazioni progettano insieme gli spazi di To Play.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "uno-spazio-progettato-insieme",
+    "menu_order": -2,
+    "post_type": "post",
+    "categories": [
+      "to-play"
+    ],
+    "period": "Estate 2025"
+  },
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>La tredicesima edizione si è svolta da venerdì 10 a domenica 12 luglio 2026 al campo sportivo di Valleggia. Tagliate Senza Frontiere ODV ha organizzato tre serate a ingresso gratuito, con apertura dalle 18.30.</p>\n<p>Sul prato si sono ritrovati bambini, ragazzi e adulti per provare le trottole, partecipare ai tornei e seguire i laboratori. Tra le novità dell’edizione, lo Swap Party ha portato al Festival l’idea di scambiare oggetti per rimetterli in uso.</p>\n<h2>Fonti</h2>\n<ul><li><a href=\"https://prolocoquiliano.altervista.org/festival-dei-giochi-antichi-e-di-strada-2026/\">L’annuncio della Pro Loco di Quiliano</a></li><li><a href=\"https://www.quilianonline.it/associazioni/il-festivaldeigiochi-inclusione-comunita-e-buone-pratiche/\">Il racconto della prima serata su Quilianonline</a></li></ul>",
+    "post_title": "L’edizione 2026",
+    "post_excerpt": "Tornei e laboratori sul prato, con uno Swap Party dedicato allo scambio e al riuso.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "la-tredicesima-edizione",
+    "menu_order": -4,
+    "post_type": "post",
+    "categories": [
+      "festival"
+    ],
+    "period": "13ª edizione · 10–12 luglio",
+    "photo": {
+      "file": "serata.jpg",
+      "alt": "Il pubblico sul prato durante una serata del Festival",
+      "title": "Il pubblico sul prato durante una serata del Festival"
+    }
+  },
+  {
+    "post_date": "2026-11-21 09:28:52",
+    "post_date_gmt": "2026-11-21 09:28:52",
+    "post_content": "<p>Una delle attività ricorrenti è la grande pista delle trottole di Energia Ludica. Chi arriva può fermarsi a guardare i lanci e provare a far girare la propria trottola. Sul prato, i ludobus portano giochi di abilità, di lancio e di strada.</p>\n<p>Molti giochi sono costruiti a mano in legno o con materiali di recupero. Nelle diverse edizioni, accanto ai giochi della tradizione hanno trovato spazio anche giochi da tavolo, sfide a squadre e laboratori.</p>\n<h2>Fonti</h2>\n<ul><li><a href=\"https://www.comune.quiliano.sv.it/index.php/news/comunicati-stampa/576-festival-dei-giochi-antichi-e-di-strada\">Il programma della nona edizione sul sito del Comune di Quiliano</a></li><li><a href=\"https://chiesasavona.it/2025/07/11/a-valleggia-il-12esimo-festival-dei-giochi-antichi-e-di-strada/?lcp_pagelistcategorypostswidget-2=760\">Il programma della dodicesima edizione sul sito della Diocesi di Savona-Noli</a></li></ul>",
+    "post_title": "Giochi in legno e trottole",
+    "post_excerpt": "Dalla pista delle trottole ai grandi giochi dei ludobus, il prato diventa uno spazio di gioco per tutte le età.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "giochi-in-legno-e-trottole",
+    "menu_order": -2,
+    "post_type": "post",
+    "categories": [
+      "festival"
+    ],
+    "period": "",
+    "photo": {
+      "file": "trottola.jpg",
+      "alt": "Una trottola in legno sulla pista",
+      "title": "Una trottola in legno sulla pista"
+    }
+  },
+  {
+    "post_date": "2026-11-21 10:38:40",
+    "post_date_gmt": "2026-11-21 10:38:40",
+    "post_content": "<p>Il Festival nasce dal lavoro di Tagliate Senza Frontiere ODV. Il gioco è il punto di partenza per far incontrare persone di età diverse e per condividere uno spazio del paese.</p>\n<p>Nel 2025 Insoliti APS ha proposto laboratori inclusivi e ha partecipato anche all’edizione successiva. L’associazione lavora per creare opportunità di crescita e di lavoro per persone con disabilità. Nel 2026, lo Swap Party ha affiancato a queste iniziative una pratica concreta di riuso.</p>\n<h2>Fonti</h2>\n<ul><li><a href=\"https://www.quilianonline.it/varie/festival-dei-giochi-una-tre-giorni-di-successo/\">La cronaca dell’edizione 2025 su Quilianonline</a></li><li><a href=\"https://www.quilianonline.it/associazioni/il-festivaldeigiochi-inclusione-comunita-e-buone-pratiche/\">Inclusione e riuso al Festival 2026 su Quilianonline</a></li></ul>",
+    "post_title": "Giocare insieme",
+    "post_excerpt": "Volontari, associazioni del territorio e laboratori inclusivi fanno del Festival un’occasione per incontrarsi.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "giocare-insieme",
+    "menu_order": -1,
+    "post_type": "post",
+    "categories": [
+      "festival"
+    ],
+    "period": "",
+    "photo": {
+      "file": "festival.jpg",
+      "theme_asset": "festival.jpg",
+      "alt": "Due squadre si sfidano al tiro alla fune sul prato",
+      "title": "Due squadre si sfidano al tiro alla fune sul prato"
+    }
+  },
+  {
+    "post_date": "2026-11-21 10:38:41",
+    "post_date_gmt": "2026-11-21 10:38:41",
+    "post_content": "<p>La dodicesima edizione si è tenuta dall’11 al 13 luglio 2025 al campo sportivo di Valleggia. L’associazione l’ha organizzata con la Parrocchia del Santissimo Salvatore e il patrocinio del Comune di Quiliano.</p>\n<p>Il programma affiancava alla pista delle trottole e ai giochi in legno un laboratorio di fumetto fantasy, enigmi di squadra e spettacoli di giocoleria ed equilibrismo. Le tre giornate si sono concluse in musica.</p>\n<h2>Fonte</h2>\n<ul><li><a href=\"https://chiesasavona.it/2025/07/11/a-valleggia-il-12esimo-festival-dei-giochi-antichi-e-di-strada/?lcp_pagelistcategorypostswidget-2=760\">Il programma pubblicato dalla Diocesi di Savona-Noli</a></li></ul>",
+    "post_title": "L’edizione 2025",
+    "post_excerpt": "Dalla pista delle trottole al laboratorio di fumetto fantasy, fino agli spettacoli di giocoleria ed equilibrismo.",
+    "post_status": "publish",
+    "comment_status": "open",
+    "ping_status": "open",
+    "post_name": "edizione-2025",
+    "menu_order": -3,
+    "post_type": "post",
+    "categories": [
+      "festival"
+    ],
+    "period": "12ª edizione · 11–13 luglio",
+    "photo": {
+      "file": "stand.jpg",
+      "alt": "Uno stand di giochi durante una serata del Festival",
+      "title": "Uno stand di giochi durante una serata del Festival"
+    }
+  }
+]

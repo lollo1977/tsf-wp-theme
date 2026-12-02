@@ -1,0 +1,78 @@
+// Local development seed.
+[
+  {
+    "post_date": "2026-11-21 10:52:50",
+    "post_date_gmt": "2026-11-21 10:52:50",
+    "post_content": "<!-- wp:heading {\"level\":1} -->\n<h1 class=\"wp-block-heading\">Giocare fa <em>comunità.</em></h1>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>A Valleggia facciamo incontrare generazioni diverse attraverso il gioco e il volontariato.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p><a class=\"button\" href=\"#esplora\">Esplora il sito</a></p>\n<!-- /wp:paragraph -->",
+    "post_title": "Home",
+    "post_excerpt": "A Valleggia facciamo incontrare generazioni diverse attraverso il gioco e il volontariato.",
+    "post_status": "publish",
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "post_name": "home",
+    "menu_order": 0,
+    "post_type": "page",
+    "categories": [],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 10:52:51",
+    "post_date_gmt": "2026-11-21 10:52:51",
+    "post_content": "<!-- wp:heading {\"level\":1} -->\n<h1 class=\"wp-block-heading\">Amicizia<br>Gioco<br>Solidarietà</h1>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Siamo un’organizzazione di volontariato nata a Valleggia nel 2013. Organizziamo attività per far incontrare generazioni diverse e condividere il piacere di giocare.</p>\n<!-- /wp:paragraph -->",
+    "post_title": "Associazione",
+    "post_excerpt": "La storia dei volontari di Valleggia e delle attività che uniscono le generazioni.",
+    "post_status": "publish",
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "post_name": "associazione",
+    "menu_order": 1,
+    "post_type": "page",
+    "categories": [],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 10:52:52",
+    "post_date_gmt": "2026-11-21 10:52:52",
+    "post_content": "<!-- wp:heading {\"level\":1} -->\n<h1 class=\"wp-block-heading\">Uno spazio condiviso</h1>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Un laboratorio di comunità ideato dai giovani dell’associazione negli spazi dell’ex Casa di Riposo San Giuseppe, a Valleggia.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Lo spazio accoglie chi vuole studiare, lavorare insieme o organizzare attività con altre persone del paese.</p>\n<!-- /wp:paragraph -->",
+    "post_title": "To Play",
+    "post_excerpt": "Uno spazio a Valleggia per studiare, lavorare insieme e incontrarsi.",
+    "post_status": "publish",
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "post_name": "toplay",
+    "menu_order": 2,
+    "post_type": "page",
+    "categories": [],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 10:52:53",
+    "post_date_gmt": "2026-11-21 10:52:53",
+    "post_content": "<!-- wp:heading {\"level\":1} -->\n<h1 class=\"wp-block-heading\">Festival dei Giochi Antichi e di Strada</h1>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Sul prato di Valleggia si gioca con trottole, giochi in legno e sfide di strada. Tagliate Senza Frontiere ODV organizza tre serate in cui generazioni diverse si incontrano tra laboratori, spettacoli e musica.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p class=\"festival-info\"><strong>Dove si svolge</strong><br><a class=\"map-link\" href=\"https://www.google.com/maps/search/?api=1&amp;query=Campo+Sportivo+Valleggia%2C+Via+San+Pietro+25%2C+Quiliano\">Campo sportivo di Valleggia, Via San Pietro 25</a></p>\n<!-- /wp:paragraph -->",
+    "post_title": "Festival",
+    "post_excerpt": "Tre serate al campo sportivo tra giochi antichi e di strada, laboratori e spettacoli.",
+    "post_status": "publish",
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "post_name": "festival",
+    "menu_order": 3,
+    "post_type": "page",
+    "categories": [],
+    "period": ""
+  },
+  {
+    "post_date": "2026-11-21 10:52:54",
+    "post_date_gmt": "2026-11-21 10:52:54",
+    "post_content": "<!-- wp:paragraph -->\n<p>Vuoi saperne di più sulle nostre attività, partecipare come volontario o proporre una collaborazione? Scrivici o vieni a trovarci a Valleggia.</p>\n<!-- /wp:paragraph -->",
+    "post_title": "Contatti",
+    "post_excerpt": "I contatti dell'associazione Tagliate Senza Frontiere ODV.",
+    "post_status": "publish",
+    "comment_status": "closed",
+    "ping_status": "closed",
+    "post_name": "contatti",
+    "menu_order": 4,
+    "post_type": "page",
+    "categories": [],
+    "period": ""
+  }
+]

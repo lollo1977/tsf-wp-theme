@@ -1,0 +1,704 @@
+/*
+Theme Name: Tagliate Senza Frontiere
+Version: 1.0
+Text Domain: tagliate
+Requires PHP: 8.0
+Description: WordPress theme for the Tagliate Senza Frontiere ODV mockup.
+*/
+@font-face{
+    font-family:"Liberation Sans";
+    src:local("Liberation Sans Bold"),local("LiberationSans-Bold"),url("fonts/LiberationSans-Bold.ttf") format("truetype");
+    font-weight:700;
+    font-display:swap;
+}
+:root{
+    --font-body:Helvetica,"Helvetica Neue",Arial,sans-serif;
+    --font-heading:"Liberation Sans",sans-serif;
+}
+/* Design system palette */
+:root{
+    --ink:#000000;
+    --paper:#ffffff;
+    --rule:color-mix(in srgb,var(--ink) 18%,var(--paper));
+    --section-border:color-mix(in srgb,var(--ink) 32%,var(--paper));
+    --association-green:#2f9767;
+    --to-play-green:#75b94e;
+    --to-play-petrol:#073e50;
+    --to-play-pink:#c57eb4;
+    --to-play-brown:#320c0f;
+    --to-play-orange:#e95b1d;
+    --to-play-burgundy:#660e34;
+    --to-play-yellow:#f0e047;
+    --to-play-blue:#3a5ba7;
+    --festival-turquoise:#209db1;
+    --festival-orange:#f49639;
+    --festival-green:#309767;
+    --festival-red:#e63940;
+    --erasmus-blue:#4f8ef7;
+    --accent:var(--association-green);
+    --on-accent:var(--ink);
+}
+.category-to-play main,.card.to-play,.story.category-to-play,.section-link.to-play{
+    --accent:var(--to-play-yellow);
+    --on-accent:var(--to-play-blue);
+}
+.category-festival main,.card.festival,.story.category-festival,.section-link.festival{
+    --accent:var(--festival-turquoise);
+}
+.category-erasmus main,.card.erasmus,.story.category-erasmus,.section-link.erasmus{
+    --accent:var(--erasmus-blue);
+}
+.category-to-play .stories .card:nth-child(3n+1){
+    --accent:var(--to-play-green);
+    --on-accent:var(--to-play-petrol);
+}
+.category-to-play .stories .card:nth-child(3n+2){
+    --accent:var(--to-play-pink);
+    --on-accent:var(--to-play-burgundy);
+}
+.category-to-play .stories .card:nth-child(3n){
+    --accent:var(--to-play-orange);
+    --on-accent:var(--to-play-burgundy);
+}
+.category-festival .stories .card:nth-child(3n+1){--accent:var(--festival-orange)}
+.category-festival .stories .card:nth-child(3n+2){--accent:var(--festival-green)}
+.category-festival .stories .card:nth-child(3n){--accent:var(--festival-red)}
+.category-festival .stories .card.story-giochi-in-legno-e-trottole{
+    --accent:#e63940;--on-accent:var(--ink);background-color:#e63940;background-image:none;
+}
+.category-festival .stories .card.story-giocare-insieme{
+    --accent:#209db1;--on-accent:var(--ink);background-color:#209db1;background-image:none;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 var(--font-body)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,h4,h5,h6{text-transform:uppercase;overflow-wrap:anywhere;hyphens:auto;font-family:var(--font-heading);font-weight:700;line-height:1.02;letter-spacing:-.045em}
+h1{font-size:clamp(2.25rem,6vw,6.4rem)}
+h2{font-size:clamp(2.2rem,4vw,3.9rem)}
+h3{font-size:clamp(1.5rem,3vw,1.95rem)}
+a{color:inherit;text-underline-offset:.23em}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.map-link,.email-link{text-decoration:none}
+.map-link::before,.email-link::before{
+    content:"";display:inline-block;width:1em;height:1em;margin-inline-end:.25em;vertical-align:-.125em;
+    background:currentColor;mask:var(--link-icon) center/contain no-repeat;
+}
+.map-link{--link-icon:url("icons/location.svg")}
+.email-link{--link-icon:url("icons/email.svg");display:inline-flex;align-items:center;gap:.25em;max-width:100%}
+.email-link::before{flex:none;margin-inline-end:0}
+.email-link span{min-width:0}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1280px,calc(100% - clamp(2rem,7vw,6rem)));margin-inline:auto}
+.skip{position:absolute;top:0;left:0;transform:translateY(-150%);background:white;padding:1rem;z-index:3}
+.skip:focus{transform:none}
+.header{border-bottom:1px solid var(--rule)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.header-inner{min-height:84px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:850;line-height:1.03;text-decoration:none}
+.brand-logo{display:block;width:64px;height:auto;flex:none}
+.odv{font-size:.65em}
+nav{display:flex;flex-wrap:wrap;gap:clamp(.85rem,3vw,2.8rem)}
+nav a,.contact{font-size:.95rem;font-weight:680;text-decoration:none}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.contact,.button{display:inline-block;border-radius:999px;padding:.55rem 1.2rem;border:1px solid currentColor}
+.button{background:var(--ink);color:var(--paper);font-weight:700;padding:.75rem 1.45rem;text-decoration:none}
+.button:hover{background:var(--association-green);color:var(--ink)}
+.hero{display:grid;grid-template-columns:.93fr 1.07fr;gap:clamp(2rem,5vw,5.5rem);align-items:center;padding-block:clamp(1.5rem,5vw,4.2rem) clamp(2rem,6vw,4.8rem)}
+.hero h1{margin:.85rem 0 1.25rem}
+.hero h1 em{display:block;color:var(--association-green);font-weight:inherit;font-style:normal}
+.hero-text>p:not(.eyebrow){font-size:1.13rem;max-width:36ch}
+.hero .button{margin-top:1.6rem}
+.eyebrow{font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;font-weight:780}
+.pin{display:inline-block;width:.55rem;height:.55rem;background:var(--association-green);border-radius:100%;margin-right:.45rem;vertical-align:.1em}
+.hero-image{position:relative}
+.hero-image>img,.hero-image>.placeholder{width:100%;aspect-ratio:1.28;object-fit:cover;border-radius:48% 48% 12px 12px / 38% 38% 12px 12px}
+.hero-image figcaption{position:absolute;bottom:14px;left:14px;right:auto;background:var(--festival-orange);border-radius:7px;padding:.35rem .7rem;font-weight:700;font-size:.875rem;margin-right:14px}
+.explore{background:color-mix(in srgb,var(--association-green) 9%,var(--paper));padding:3.2rem 0 4.8rem}
+.hero,.explore>.wrap,.section-head,.story-group{
+    border:1px solid var(--section-border);
+    border-radius:12px;
+    padding-inline:clamp(.9rem,3vw,2rem);
+}
+.hero{margin-block:1.5rem}
+.explore>.wrap,.section-head,.story-group{padding-block:clamp(1rem,3vw,2rem)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin-top:1.7rem}
+.card{
+    background:var(--accent);
+    color:var(--on-accent);
+    border:1px solid color-mix(in srgb,var(--ink) 40%,var(--accent));
+    border-radius:12px;
+    overflow:hidden;
+}
+.card>a{display:block;height:100%;text-decoration:none}
+.card>a:hover h3{text-decoration:underline}
+.card-image{display:block;width:100%;aspect-ratio:1.75;object-fit:cover}
+.card-text{padding:1.35rem}
+.card h3{margin:.4rem 0 .65rem}
+.section-head .eyebrow{
+    display:inline-block;padding:.18rem .55rem;background:var(--accent);color:var(--on-accent);
+}
+.card>a:focus-visible{outline-offset:-4px}
+.placeholder{background:var(--accent)}
+.footer{
+    position:relative;isolation:isolate;
+    background:
+        radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--association-green) 30%,transparent),transparent 48%),
+        radial-gradient(ellipse at 92% 100%,color-mix(in srgb,var(--association-green) 13%,transparent),transparent 42%),
+        linear-gradient(132deg,color-mix(in srgb,var(--association-green) 22%,var(--ink)),var(--ink) 68%);
+    color:var(--paper);padding-block:clamp(2.5rem,6vw,4.5rem);
+    border-top:1px solid color-mix(in srgb,var(--association-green) 52%,transparent);
+    box-shadow:0 -16px 48px color-mix(in srgb,var(--association-green) 8%,transparent);
+}
+.footer a:focus-visible{outline-color:var(--paper)}
+.footer address,.contact-page address{font-style:normal;overflow-wrap:anywhere}
+.contact-page h1{margin-bottom:1.25rem}
+.contact[aria-current]{background:var(--ink);color:var(--paper)}
+.social-links{margin-top:1.15rem;font-size:.875rem;container-type:inline-size}
+.social-links>span{font-weight:700}
+.social-links ul{display:flex;flex-direction:column;align-items:flex-start;gap:.25rem;list-style:none;margin:0;padding:0}
+@container (min-width:24rem){
+    .social-links ul{flex-flow:row wrap;align-items:center}
+}
+.social-links a{display:grid;place-items:center;width:44px;height:44px}
+.social-links li{max-width:100%}
+.social-links .social-account{
+    display:flex;align-items:center;gap:.25em;width:auto;height:auto;min-height:44px;
+    max-width:100%;line-height:1.5rem;overflow-wrap:anywhere;text-decoration:none;
+}
+.social-links a:focus-visible{outline-offset:-3px}
+.social-links a:hover .social-icon{opacity:.75}
+.social-icon{display:block;flex:none;width:24px;height:24px;background:currentColor;mask:var(--social-icon) center/contain no-repeat}
+.social-icon-instagram{--social-icon:url("icons/instagram.svg")}
+.social-icon-facebook{--social-icon:url("icons/facebook.svg")}
+.social-icon-whatsapp{--social-icon:url("icons/whatsapp.svg")}
+.inner{padding-block:3.5rem 4.5rem;min-height:50vh}
+.section-head{display:grid;grid-template-columns:1fr .85fr;gap:2rem;align-items:center;margin-bottom:3.5rem}
+.section-head p+p{margin-top:.6rem}
+.section-head .festival-info{
+    margin-top:1.2rem;
+    padding:.65rem 1rem;
+    border-inline-start:4px solid var(--festival-turquoise);
+    background:color-mix(in srgb,var(--festival-turquoise) 12%,var(--paper));
+}
+.story-group+.story-group{margin-top:clamp(2.25rem,5vw,4rem)}
+.story-group .grid{margin-top:1.15rem}
+.story-lead{font-size:clamp(1.1rem,2vw,1.3rem);line-height:1.55}
+.contact-details{display:grid;gap:.75rem;overflow-wrap:anywhere}
+.contact-page .contact-details{max-width:44rem;gap:1.75rem}
+.contact-page .contact-details>div{
+    padding:1rem;
+    border:1px solid var(--section-border);
+    border-radius:12px;
+}
+.contact-details h2{font-size:1.45rem;margin-bottom:.45rem}
+.contact-email-list,.page-entry .contact-email-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.footer .contact-email-list{font-size:.875rem;gap:.3rem}
+.contact-details .social-links{margin-top:0}
+.contact-social-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem 1rem}
+.footer .contact-details{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.85rem;
+}
+.footer .contact-details>div{
+    min-width:0;padding:clamp(1rem,2vw,1.5rem);
+    border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);
+    border-radius:20px;
+    background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 12%,transparent),color-mix(in srgb,var(--paper) 5%,transparent));
+    box-shadow:0 16px 36px color-mix(in srgb,var(--ink) 28%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 18%,transparent);
+    -webkit-backdrop-filter:blur(22px) saturate(145%);
+    backdrop-filter:blur(22px) saturate(145%);
+}
+.footer .contact-social{grid-column:1/-1}
+.footer .contact-social-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.footer .contact-details h2{
+    display:block;margin:0 0 .75rem;font:700 .8rem/1.3 var(--font-body);
+    text-transform:uppercase;letter-spacing:.1em;color:color-mix(in srgb,var(--association-green) 75%,var(--paper));
+}
+.footer .contact-details>div:not(.contact-social){min-height:8.5rem}
+.footer .contact-details address,.footer .contact-details>div:first-child>a{font-size:1rem;line-height:1.7}
+.footer .contact-email-list{gap:.65rem}
+.footer .contact-email-list li+li{padding-top:.6rem;border-top:1px solid color-mix(in srgb,var(--paper) 12%,transparent)}
+.footer .contact-email-list strong{font-weight:650;color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.footer .social-links{
+    display:grid;align-content:start;gap:.45rem;min-width:0;padding:.85rem 1rem;
+    border:1px solid color-mix(in srgb,var(--paper) 17%,transparent);border-radius:15px;
+    background:linear-gradient(140deg,color-mix(in srgb,var(--paper) 8%,transparent),color-mix(in srgb,var(--paper) 3%,transparent));
+    box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 12%,transparent);
+    transition:background-color .2s ease,border-color .2s ease;
+}
+.footer .social-links>span{font-size:.75rem;line-height:1.3;text-transform:uppercase;letter-spacing:.07em;color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.footer .social-links ul{gap:.15rem}
+.footer .social-links .social-account{color:var(--paper);font-weight:650}
+.footer .social-links .social-account:hover{color:var(--association-green)}
+.footer .email-link,.footer .map-link{text-decoration-color:color-mix(in srgb,var(--paper) 42%,transparent)}
+.footer .email-link:hover,.footer .map-link:hover{color:var(--association-green)}
+@media(max-width:50rem){
+    .footer .contact-social-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:32rem){
+    .footer .contact-details{grid-template-columns:minmax(0,1fr)}
+    .footer .contact-details>div:not(.contact-social){min-height:0}
+    .footer .contact-social-groups{grid-template-columns:minmax(0,1fr)}
+}
+.explore .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));grid-auto-rows:1fr}
+@media(max-width:44rem){.explore .grid{grid-template-columns:minmax(0,1fr)}}
+.story h2{margin-top:2rem;font-size:1.5rem}
+.section-head h1,.story h1{margin:.6rem 0 1rem;font-size:clamp(1.95rem,5.6vw,5.3rem)}
+.section-head>img,.section-head>.placeholder{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:12px}
+.story{max-width:760px;margin:auto;border-top:5px solid var(--accent);padding-top:1rem}
+.story.category-to-play{
+    --accent:var(--to-play-orange);
+    --on-accent:var(--to-play-burgundy);
+}
+.story.category-to-play h1{color:var(--on-accent)}
+.story.category-festival{--accent:var(--festival-red)}
+.story img,.story-image{width:100%;aspect-ratio:1.85;object-fit:cover;border-radius:10px;margin:1.5rem 0}
+.story p{margin:1rem 0}
+@media(max-width:44rem){
+.hero,.section-head{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.hero-image>img,.hero-image>.placeholder{aspect-ratio:1.65;max-height:19rem}
+.hero .button{margin-top:1rem}
+.hero h1{margin:.5rem 0 .8rem}
+.hero-text>p:not(.eyebrow){font-size:1rem}
+}
+#site-nav a{flex-direction:column;justify-content:center;gap:2px;font-size:.875rem;line-height:1.25}
+#site-nav .section-icon{display:grid;place-items:center;width:3rem;height:1.65rem;border-radius:99px;color:var(--on-accent)}
+#site-nav .associazione{--section-icon:url("icons/groups.svg")}
+#site-nav .erasmus .section-icon::before{width:24px;height:16px;border-radius:2px;background:url("icons/erasmus.svg") center/cover no-repeat;mask:none}
+#site-nav .section-icon::before{content:"";width:20px;height:20px;background:currentColor;mask:var(--section-icon) center/contain no-repeat}
+#site-nav a:hover .section-icon,#site-nav [aria-current] .section-icon{background:var(--accent)}
+#site-nav [aria-current]{font-weight:800}
+#site-nav .nav-wordmark{width:4.75rem;padding:.25rem .55rem;border-radius:99px}
+#site-nav a:hover .nav-wordmark,#site-nav [aria-current] .nav-wordmark{background:var(--accent)}
+@media(max-width:44rem), (orientation:landscape) and (max-height:30rem) and (max-width:58rem){
+    html{--section-bar:calc(5.25rem + env(safe-area-inset-bottom,0px));scroll-padding-bottom:var(--section-bar)}
+    body{padding-bottom:var(--section-bar)}
+    .header-inner{min-height:68px;gap:.5rem}
+    .brand-logo{width:48px}
+    #site-nav{
+        position:fixed;
+        inset:auto max(.75rem,env(safe-area-inset-right,0px)) calc(.5rem + env(safe-area-inset-bottom,0px)) max(.75rem,env(safe-area-inset-left,0px));
+        z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;
+        height:4.5rem;padding:.35rem;border:1px solid var(--glass-border);border-radius:24px;
+        background:color-mix(in srgb,var(--paper) 54%,transparent);
+        box-shadow:0 12px 34px color-mix(in srgb,var(--ink) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 84%,transparent);
+        -webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);
+    }
+    #site-nav a{
+        min-width:0;min-height:44px;padding:.2rem;border-radius:17px;
+        font-size:.68rem;line-height:1.15;transition:background-color .2s ease,transform .2s ease;
+    }
+    #site-nav a:hover,#site-nav [aria-current]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+    #site-nav .section-icon{width:2.8rem;height:1.7rem}
+    #site-nav .nav-wordmark{width:3.35rem;padding:.2rem .3rem}
+    #site-nav .nav-wordmark img{width:100%;height:auto}
+    #site-nav a:focus-visible{outline-offset:-3px}
+}
+.wp-block-columns.hero{display:grid;margin-block:1.5rem}
+.wp-block-columns.section-head{display:grid}
+.wp-block-columns.section-head .wp-block-image{margin:0}
+.wp-block-columns.section-head .wp-block-image img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:12px}
+.wp-block-columns.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:1.25rem;margin-top:1.7rem}
+@media(max-width:44rem){.wp-block-columns.explore-grid{grid-template-columns:minmax(0,1fr)}}
+.wp-block-column.card{margin:0}
+.wp-block-image.card-image{margin:0}
+.wp-block-image.card-image img{display:block;width:100%;aspect-ratio:1.75;object-fit:cover}
+.wp-block-button__link{background:var(--ink);color:var(--paper);font-weight:700;padding:.75rem 1.45rem;border-radius:999px;text-decoration:none;border:1px solid currentColor;display:inline-block;font-family:var(--font-body)}
+.wp-block-button__link:hover{background:var(--association-green);color:var(--ink)}
+.wp-block-buttons{margin-top:1.6rem}
+.wp-block-group.hero{margin-block:1.5rem}
+.wp-block-image.hero-image{margin:0;position:relative}
+.wp-block-image.hero-image>img{border-radius:48% 48% 12px 12px / 38% 38% 12px 12px;aspect-ratio:1.28;object-fit:cover;width:100%}
+.wp-block-image.hero-image figcaption{position:absolute;bottom:14px;left:14px;background:var(--festival-orange);border-radius:7px;padding:.35rem .7rem;font-weight:700;font-size:.875rem}
+.wp-block-group.explore{padding:3.2rem 0 4.8rem;background:color-mix(in srgb,var(--association-green) 9%,var(--paper))}
+.page-entry{max-width:100%}
+.page-entry>h1{margin-bottom:1.5rem}
+.page-entry>*+*{margin-top:1.1rem}
+.page-entry h2,.page-entry h3{margin-top:2rem}
+.page-entry ul,.page-entry ol{padding-inline-start:1.5rem}
+.page-entry li+li{margin-top:.35rem}
+.wp-block-table{overflow-x:auto}
+.wp-block-table table{width:100%;border-collapse:collapse;border:1px solid var(--section-border);border-radius:12px;overflow:hidden}
+.wp-block-table th,.wp-block-table td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+.wp-block-table th{background:color-mix(in srgb,var(--accent) 22%,var(--paper));font-family:var(--font-heading);text-transform:uppercase;letter-spacing:-.02em}
+.erasmus-logos{align-items:center;gap:2rem;margin-top:2rem;padding:1.25rem;border:1px solid var(--section-border);border-radius:12px;background:var(--paper)}
+.erasmus-logos .wp-block-image{margin:0}
+.erasmus-logos img{max-height:76px;width:auto;object-fit:contain}
+.section-body{margin-bottom:3rem}
+.front-page-content{padding-bottom:2rem}
+.alignwide{max-width:min(1280px,calc(100% - clamp(2rem,7vw,6rem)));margin-inline:auto}
+.alignfull{max-width:100vw;width:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Liquid glass surfaces: preserve the existing palette and add translucent depth. */
+:root{
+    --glass-surface:color-mix(in srgb,var(--paper) 72%,transparent);
+    --glass-border:color-mix(in srgb,var(--paper) 62%,var(--ink) 18%);
+    --glass-shadow:0 12px 36px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 78%,transparent);
+}
+.header{
+    position:relative;z-index:11;isolation:isolate;
+    background:transparent;border-bottom-color:transparent;box-shadow:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.header::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--glass-surface);border-bottom:1px solid var(--glass-border);
+    box-shadow:0 5px 24px color-mix(in srgb,var(--ink) 6%,transparent);
+    -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
+}
+.contact,.button,.wp-block-button__link{
+    box-shadow:inset 0 1px 0 color-mix(in srgb,var(--paper) 28%,transparent),0 5px 14px color-mix(in srgb,var(--ink) 12%,transparent);
+    transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+.contact:hover,.button:hover,.wp-block-button__link:hover{transform:translateY(-2px);box-shadow:0 9px 22px color-mix(in srgb,var(--ink) 17%,transparent)}
+.hero,.explore>.wrap,.section-head,.story-group,.contact-details>div,.erasmus-logos,.explore-grid>.wp-block-column.card{
+    position:relative;
+    border-color:var(--glass-border);
+    background-color:var(--glass-surface);
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--paper) 46%,transparent),transparent 52%);
+    box-shadow:var(--glass-shadow);
+    -webkit-backdrop-filter:blur(18px) saturate(145%);
+    backdrop-filter:blur(18px) saturate(145%);
+}
+.hero,.section-head{border-radius:24px}
+.explore>.wrap,.story-group{border-radius:20px}
+.card{
+    border-color:color-mix(in srgb,var(--accent) 56%,var(--paper));
+    background-color:color-mix(in srgb,var(--accent) 72%,var(--paper));
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--paper) 34%,transparent),transparent 56%);
+    box-shadow:0 12px 28px color-mix(in srgb,var(--ink) 13%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 52%,transparent);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:transform .22s ease,box-shadow .22s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px color-mix(in srgb,var(--ink) 18%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 58%,transparent)}
+.hero-image figcaption,.section-head .eyebrow{
+    border:1px solid color-mix(in srgb,var(--paper) 56%,transparent);
+    box-shadow:0 5px 16px color-mix(in srgb,var(--ink) 15%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 40%,transparent);
+    -webkit-backdrop-filter:blur(14px) saturate(150%);
+    backdrop-filter:blur(14px) saturate(150%);
+}
+.section-head .festival-info{border-radius:0 14px 14px 0}
+.contact-page .contact-details>div{border-radius:18px}
+#site-nav .section-icon,#site-nav .nav-wordmark{transition:background-color .2s ease,transform .2s ease}
+#site-nav a:hover .section-icon,#site-nav a:hover .nav-wordmark{transform:translateY(-1px)}
+@media(max-width:44rem), (orientation:landscape) and (max-height:30rem) and (max-width:58rem){
+    #site-nav{
+        background:color-mix(in srgb,var(--paper) 54%,transparent);
+        border-top-color:var(--glass-border);
+        box-shadow:0 12px 34px color-mix(in srgb,var(--ink) 16%,transparent),inset 0 1px 0 color-mix(in srgb,var(--paper) 84%,transparent);
+        -webkit-backdrop-filter:blur(28px) saturate(170%);
+        backdrop-filter:blur(28px) saturate(170%);
+    }
+}
+@media(prefers-reduced-motion:reduce){
+    .contact,.button,.wp-block-button__link,.card,#site-nav a,#site-nav .section-icon,#site-nav .nav-wordmark{transition:none}
+    .contact:hover,.button:hover,.wp-block-button__link:hover,.card:hover,#site-nav a:hover,#site-nav a:hover .section-icon,#site-nav a:hover .nav-wordmark{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){
+    .header,.header::before,#site-nav,.hero,.explore>.wrap,.section-head,.story-group,.card,.contact-details>div,.erasmus-logos,.explore-grid>.wp-block-column.card{background-color:var(--paper);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Carry the same glass treatment through interior pages and long-form stories. */
+.story,.inner>article.page-entry,.contact-page>.page-entry,.section-body{
+    position:relative;
+    padding:clamp(1.25rem,4vw,2.5rem);
+    border:1px solid var(--glass-border);
+    border-radius:24px;
+    background-color:var(--glass-surface);
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--paper) 48%,transparent),transparent 58%);
+    box-shadow:var(--glass-shadow);
+    -webkit-backdrop-filter:blur(18px) saturate(145%);
+    backdrop-filter:blur(18px) saturate(145%);
+}
+.story{max-width:812px;border-top:5px solid var(--accent)}
+.story> a[rel~="category"]{
+    display:inline-flex;align-items:center;min-height:36px;margin:.2rem .25rem .4rem 0;padding:.25rem .75rem;
+    border:1px solid color-mix(in srgb,var(--accent) 45%,var(--glass-border));border-radius:999px;
+    background:color-mix(in srgb,var(--accent) 20%,var(--paper) 62%);
+    font-size:.8rem;font-weight:700;text-decoration:none;
+}
+.story h2{padding-top:.6rem;border-top:1px solid var(--glass-border)}
+.story img,.story-image,.section-head>img,.section-head>.placeholder,.page-entry .wp-block-image img{
+    border:1px solid color-mix(in srgb,var(--paper) 72%,var(--ink) 10%);
+    box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 14%,transparent);
+}
+.section-body{margin:0 0 3rem}
+.contact-page>h1{
+    margin-bottom:1.25rem;padding:clamp(.85rem,2vw,1.3rem) clamp(1rem,3vw,2rem);
+    border:1px solid var(--glass-border);border-radius:20px;
+    background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--paper) 72%),var(--glass-surface));
+    box-shadow:var(--glass-shadow);
+}
+.inner .social-links{
+    display:block;width:100%;max-width:100%;min-width:0;padding:.75rem 1rem;border:1px solid var(--glass-border);border-radius:16px;
+    background:var(--glass-surface);box-shadow:var(--glass-shadow);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
+}
+.page-entry .wp-block-buttons{display:flex;flex-wrap:wrap;gap:.65rem}
+.page-entry .wp-block-image{overflow:hidden;border-radius:16px}
+.page-entry .wp-block-quote,.page-entry .wp-block-pullquote{
+    margin:1.5rem 0;padding:1.2rem 1.5rem;border:1px solid var(--glass-border);border-inline-start:4px solid var(--accent);
+    border-radius:0 18px 18px 0;background:var(--glass-surface);box-shadow:var(--glass-shadow);
+}
+.page-entry .wp-block-table table{background:var(--glass-surface)}
+.page-entry .wp-block-table th{background:color-mix(in srgb,var(--accent) 24%,var(--paper) 68%)}
+.page-entry .wp-block-table td{background:color-mix(in srgb,var(--paper) 62%,transparent)}
+.inner .navigation.pagination{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.inner .navigation.pagination .page-numbers{
+    display:grid;place-items:center;min-width:44px;min-height:44px;padding:.45rem .8rem;
+    border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-surface);
+    box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 8%,transparent);text-decoration:none;
+}
+.inner .navigation.pagination .current{background:var(--accent);color:var(--on-accent);font-weight:700}
+@media(max-width:44rem){
+    .story,.inner>article.page-entry,.contact-page>.page-entry,.section-body{padding:1.1rem;border-radius:19px}
+    .section-body{margin-bottom:2rem}
+}
+@media(prefers-reduced-transparency:reduce){
+    .story,.inner>article.page-entry,.contact-page>.page-entry,.section-body,.contact-page>h1,.inner .social-links,.page-entry .wp-block-quote,.page-entry .wp-block-pullquote,.inner .navigation.pagination .page-numbers{
+        background-color:var(--paper);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none
+    }
+}
+
+/* Give the contact and Erasmus pages their own clear, responsive structure. */
+.contact-page .contact-details{
+    max-width:none;grid-template-columns:minmax(0,1.35fr) minmax(18rem,.85fr);gap:1rem;
+}
+.contact-page .contact-details>div{
+    min-width:0;padding:clamp(1rem,2.4vw,1.75rem);border:1px solid var(--glass-border);border-radius:22px;
+    background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 72%,transparent),color-mix(in srgb,var(--accent) 5%,var(--paper) 64%));
+    box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+}
+.contact-page .contact-details .contact-social{grid-column:1/-1}
+.contact-page .contact-details h2{margin-bottom:1rem;color:color-mix(in srgb,var(--accent) 82%,var(--ink));font-size:clamp(1.2rem,2vw,1.55rem)}
+.contact-page .contact-email-list{gap:.65rem}
+.contact-page .contact-email-list li+li{padding-top:.6rem;border-top:1px solid var(--glass-border)}
+.contact-page .contact-email-list strong{font-size:.875rem}
+.contact-page .contact-social-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.contact-page .contact-details .social-links{
+    width:100%;min-width:0;margin:0;padding:.85rem;border:1px solid var(--glass-border);border-radius:16px;
+    background:color-mix(in srgb,var(--accent) 5%,var(--paper) 72%);box-shadow:0 5px 16px color-mix(in srgb,var(--ink) 6%,transparent);
+}
+.contact-page .contact-details .social-links>span{font-size:.8rem;font-weight:700;color:color-mix(in srgb,var(--ink) 74%,var(--paper))}
+.contact-page .contact-details .social-links ul{flex-direction:column;align-items:flex-start}
+.category-erasmus .section-head{
+    border-color:color-mix(in srgb,var(--erasmus-blue) 24%,var(--glass-border));
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--erasmus-blue) 11%,var(--paper) 82%),color-mix(in srgb,var(--paper) 50%,transparent) 58%);
+}
+.category-erasmus .section-head .festival-info{
+    border-inline-start-color:var(--erasmus-blue);
+    background:color-mix(in srgb,var(--erasmus-blue) 10%,var(--paper));
+}
+.category-erasmus .section-body{
+    border-color:color-mix(in srgb,var(--erasmus-blue) 24%,var(--glass-border));
+    background-image:linear-gradient(145deg,color-mix(in srgb,var(--erasmus-blue) 8%,var(--paper) 84%),color-mix(in srgb,var(--paper) 52%,transparent) 60%);
+}
+.category-erasmus .section-body>h2:first-child{
+    margin:0 0 1rem;padding-bottom:.75rem;border-bottom:1px solid color-mix(in srgb,var(--erasmus-blue) 26%,var(--glass-border));
+    color:color-mix(in srgb,var(--erasmus-blue) 82%,var(--ink));font-size:clamp(1.75rem,3vw,2.5rem);
+}
+.category-erasmus .page-entry>h2{
+    margin-top:2rem;padding-bottom:.75rem;border-bottom:1px solid color-mix(in srgb,var(--erasmus-blue) 26%,var(--glass-border));
+    color:color-mix(in srgb,var(--erasmus-blue) 82%,var(--ink));
+}
+.category-erasmus .section-body>.wp-block-table{
+    margin-block:1.35rem;overflow-x:auto;border:1px solid color-mix(in srgb,var(--erasmus-blue) 20%,var(--glass-border));
+    border-radius:18px;background:var(--glass-surface);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 8%,transparent);
+}
+.category-erasmus .section-body .wp-block-table table{min-width:44rem;border:0}
+.category-erasmus .section-body .wp-block-table th{background:color-mix(in srgb,var(--erasmus-blue) 18%,var(--paper) 75%)}
+.category-erasmus .section-body .wp-block-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--erasmus-blue) 6%,var(--paper) 78%)}
+.category-erasmus .section-body .erasmus-logos{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:1rem;
+    margin-top:1.5rem;border-color:color-mix(in srgb,var(--erasmus-blue) 22%,var(--glass-border));border-radius:20px;
+}
+.category-erasmus .section-body .erasmus-logos .wp-block-column{display:grid;place-items:center;min-height:110px}
+.category-erasmus .page-entry>.wp-block-table{
+    margin-block:1.35rem;overflow:visible;border:0;background:transparent;box-shadow:none;
+}
+.category-erasmus .page-entry .wp-block-table table{
+    display:block;width:100%;min-width:0;border:0;border-collapse:separate;border-spacing:0;
+}
+.category-erasmus .page-entry .wp-block-table thead{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.category-erasmus .page-entry .wp-block-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.category-erasmus .page-entry .wp-block-table tr{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;padding:.8rem;
+    border:1px solid color-mix(in srgb,var(--erasmus-blue) 24%,var(--glass-border));border-radius:20px;
+    background:var(--glass-surface);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 9%,transparent);
+}
+.category-erasmus .page-entry .wp-block-table td{
+    display:block;min-width:0;padding:.7rem;border:0;border-radius:13px;
+    background:color-mix(in srgb,var(--paper) 70%,transparent);overflow-wrap:anywhere;
+}
+.category-erasmus .page-entry .wp-block-table td::before{
+    display:block;margin-bottom:.3rem;color:color-mix(in srgb,var(--erasmus-blue) 82%,var(--ink));
+    font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+}
+.category-erasmus .page-entry .wp-block-table td:nth-child(1),
+.category-erasmus .page-entry .wp-block-table td:nth-child(4){grid-column:1/-1}
+.category-erasmus .page-entry .wp-block-table td:nth-child(1)::before{content:"Percorso"}
+.category-erasmus .page-entry .wp-block-table td:nth-child(2)::before{content:"Età minima"}
+.category-erasmus .page-entry .wp-block-table td:nth-child(3)::before{content:"Età massima"}
+.category-erasmus .page-entry .wp-block-table td:nth-child(4)::before{content:"Requisiti"}
+@media(max-width:58rem){
+    .contact-page .contact-details{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .contact-page .contact-social-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .category-erasmus .page-entry .wp-block-table tbody{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:44rem){
+    .category-erasmus .section-body>.wp-block-table{
+        overflow:visible;border:0;background:transparent;box-shadow:none;
+    }
+    .category-erasmus .section-body .wp-block-table table{
+        display:block;width:100%;min-width:0;border:0;border-collapse:separate;border-spacing:0;
+    }
+    .category-erasmus .section-body .wp-block-table thead{
+        position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+        clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
+    }
+    .category-erasmus .section-body .wp-block-table tbody{display:grid;gap:.75rem}
+    .category-erasmus .section-body .wp-block-table tr{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.65rem;
+        border:1px solid color-mix(in srgb,var(--erasmus-blue) 24%,var(--glass-border));border-radius:18px;
+        background:var(--glass-surface);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 8%,transparent);
+    }
+    .category-erasmus .section-body .wp-block-table td{
+        display:block;min-width:0;padding:.6rem;border:0;border-radius:12px;
+        background:color-mix(in srgb,var(--paper) 70%,transparent);overflow-wrap:anywhere;
+    }
+    .category-erasmus .section-body .wp-block-table td::before{
+        display:block;margin-bottom:.2rem;color:color-mix(in srgb,var(--erasmus-blue) 82%,var(--ink));
+        font-size:.65rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    }
+    .category-erasmus .section-body .wp-block-table td:nth-child(1),
+    .category-erasmus .section-body .wp-block-table td:nth-child(4){grid-column:1/-1}
+    .category-erasmus .section-body .wp-block-table td:nth-child(1)::before{content:"Percorso"}
+    .category-erasmus .section-body .wp-block-table td:nth-child(2)::before{content:"Età minima"}
+    .category-erasmus .section-body .wp-block-table td:nth-child(3)::before{content:"Età massima"}
+    .category-erasmus .section-body .wp-block-table td:nth-child(4)::before{content:"Requisiti"}
+
+    .category-erasmus .page-entry>.wp-block-table{overflow:visible;border:0;background:transparent;box-shadow:none}
+    .category-erasmus .page-entry .wp-block-table table{display:block;width:100%;min-width:0;border:0;border-collapse:separate;border-spacing:0}
+    .category-erasmus .page-entry .wp-block-table thead{
+        position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+        clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;
+    }
+    .category-erasmus .page-entry .wp-block-table tbody{display:grid;gap:.75rem}
+    .category-erasmus .page-entry .wp-block-table tr{
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;padding:.65rem;
+        border:1px solid color-mix(in srgb,var(--erasmus-blue) 24%,var(--glass-border));border-radius:18px;
+        background:var(--glass-surface);box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 8%,transparent);
+    }
+    .category-erasmus .page-entry .wp-block-table td{
+        display:block;min-width:0;padding:.6rem;border:0;border-radius:12px;
+        background:color-mix(in srgb,var(--paper) 70%,transparent);overflow-wrap:anywhere;
+    }
+    .category-erasmus .page-entry .wp-block-table td::before{
+        display:block;margin-bottom:.2rem;color:color-mix(in srgb,var(--erasmus-blue) 82%,var(--ink));
+        font-size:.65rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    }
+    .category-erasmus .page-entry .wp-block-table td:nth-child(1),
+    .category-erasmus .page-entry .wp-block-table td:nth-child(4){grid-column:1/-1}
+    .category-erasmus .page-entry .wp-block-table td:nth-child(1)::before{content:"Percorso"}
+    .category-erasmus .page-entry .wp-block-table td:nth-child(2)::before{content:"Età minima"}
+    .category-erasmus .page-entry .wp-block-table td:nth-child(3)::before{content:"Età massima"}
+    .category-erasmus .page-entry .wp-block-table td:nth-child(4)::before{content:"Requisiti"}
+}
+@media(max-width:38rem){
+    .contact-page .contact-details{grid-template-columns:minmax(0,1fr)}
+    .contact-page .contact-details .contact-social{grid-column:auto}
+    .contact-page .contact-social-groups{grid-template-columns:minmax(0,1fr)}
+    .category-erasmus .section-body .erasmus-logos{grid-template-columns:minmax(0,1fr)}
+}
+
+@keyframes tsf-soft-enter{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.hero,.section-head,.section-body,.story,.story-group,.contact-page>h1,.contact-details>div,
+.category-erasmus .page-entry>.wp-block-table{
+    animation:tsf-soft-enter .85s cubic-bezier(.2,.7,.25,1) both;
+}
+.grid>.card{animation:tsf-soft-enter .75s cubic-bezier(.2,.7,.25,1) both}
+.grid>.card:nth-child(2){animation-delay:.08s}
+.grid>.card:nth-child(3){animation-delay:.16s}
+.grid>.card:nth-child(4){animation-delay:.24s}
+.grid>.card:nth-child(5){animation-delay:.32s}
+.grid>.card:nth-child(6){animation-delay:.4s}
+.card-image{transition:transform .5s cubic-bezier(.2,.7,.25,1)}
+.card{position:relative;isolation:isolate}
+.card>a{position:relative;z-index:1}
+.card::after{
+    content:"";position:absolute;inset:-20% -45%;z-index:2;pointer-events:none;
+    background:linear-gradient(112deg,transparent 39%,color-mix(in srgb,var(--paper) 56%,transparent) 49%,color-mix(in srgb,var(--paper) 22%,transparent) 53%,transparent 64%);
+    opacity:.8;transform:translateX(-75%) skewX(-18deg);
+    transition:transform .85s cubic-bezier(.2,.7,.25,1);
+}
+.contact,.button,.wp-block-button__link{position:relative}
+.contact::after,.button::after,.wp-block-button__link::after{
+    content:"";position:absolute;inset:0;width:100%;border-radius:inherit;z-index:1;pointer-events:none;
+    background:linear-gradient(110deg,transparent 38%,color-mix(in srgb,var(--paper) 60%,transparent) 50%,transparent 62%);
+    transform:translateX(-130%) skewX(-14deg);transition:transform .75s cubic-bezier(.2,.7,.25,1);
+}
+@keyframes tsf-image-drift{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+}
+.hero-image>img,.section-head>img{animation:tsf-image-drift 6s ease-in-out infinite}
+.category-erasmus .page-entry .wp-block-table tr{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+@media(hover:hover){
+    .card:hover,.card:focus-within{transform:translateY(-6px) scale(1.015)}
+    .card:hover .card-image,.card:focus-within .card-image{transform:scale(1.06)}
+    .card:hover::after,.card:focus-within::after{transform:translateX(75%) skewX(-18deg)}
+    .contact:hover,.button:hover,.wp-block-button__link:hover{transform:translateY(-3px) scale(1.025)}
+    .contact:hover::after,.button:hover::after,.wp-block-button__link:hover::after{transform:translateX(130%) skewX(-14deg)}
+    .category-erasmus .page-entry .wp-block-table tbody tr:hover{
+        transform:translateY(-5px);border-color:color-mix(in srgb,var(--erasmus-blue) 48%,var(--glass-border));
+        box-shadow:0 17px 30px color-mix(in srgb,var(--ink) 15%,transparent);
+    }
+}
+@media(hover:none){
+    .card:active{transform:scale(.985)}
+    .card:active .card-image{transform:scale(1.04)}
+    .card:active::after{transform:translateX(75%) skewX(-18deg)}
+    .contact:active,.button:active,.wp-block-button__link:active,#site-nav a:active{transform:scale(.94)}
+    .contact:active::after,.button:active::after,.wp-block-button__link:active::after{transform:translateX(130%) skewX(-14deg)}
+}
+@keyframes tsf-soft-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+    .hero,.section-head,.section-body,.story,.story-group,.contact-page>h1,.contact-details>div,
+    .grid>.card,.category-erasmus .page-entry>.wp-block-table{animation:tsf-soft-fade .5s ease-out both}
+    .grid>.card{animation-delay:0s}
+    .card-image,.category-erasmus .page-entry .wp-block-table tr{transition:none}
+    .card:hover,.card:focus-within,.card:active,.card:hover .card-image,.card:focus-within .card-image,
+    .contact:hover,.button:hover,.wp-block-button__link:hover,.contact:active,.button:active,.wp-block-button__link:active,#site-nav a:active,
+    .card:hover::after,.card:focus-within::after,.card:active::after,
+    .contact:hover::after,.button:hover::after,.wp-block-button__link:hover::after,
+    .category-erasmus .page-entry .wp-block-table tbody tr:hover{transform:none}
+    .hero-image>img,.section-head>img{animation:none}
+    .card::after,.contact::after,.button::after,.wp-block-button__link::after{transition:none}
+}
+
+/* Animate only the page content; leave the shared navigation out of the transition. */
+@view-transition{navigation:auto}
+#contenuto{view-transition-name:tsf-page-content}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(tsf-page-content){animation:tsf-page-content-leave .14s ease-in both}
+::view-transition-new(tsf-page-content){animation:tsf-page-content-enter .3s cubic-bezier(.2,.7,.25,1) .14s both}
+@keyframes tsf-page-content-leave{
+    to{opacity:0}
+}
+@keyframes tsf-page-content-enter{
+    from{opacity:0;transform:translateY(6px)}
+    to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+    ::view-transition-old(tsf-page-content){animation-duration:.08s}
+    ::view-transition-new(tsf-page-content){animation-duration:.12s;animation-delay:.08s;animation-timing-function:ease-out}
+}

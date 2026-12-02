@@ -1,0 +1,7 @@
+<?php
+return [
+    'associazione' => ['Associazione', "Amicizia\nGioco\nSolidarieta'", 'Siamo un’organizzazione di volontariato nata a Valleggia nel 2013. Organizziamo attività per far incontrare generazioni diverse e condividere il piacere di giocare.', 'association.jpg', 'Due persone parlano davanti al pubblico nel cortile', 'La storia dei volontari di Valleggia e delle attività che uniscono le generazioni.'],
+    'to-play' => ['To Play', 'Uno spazio condiviso', 'Un laboratorio di comunità ideato dai giovani dell’associazione negli spazi dell’ex Casa di Riposo San Giuseppe, a Valleggia.', 'to-play.jpg', 'Due persone davanti al logo di To Play', 'Uno spazio a Valleggia per studiare, lavorare insieme e incontrarsi.'],
+    'festival' => ['Festival', 'Festival dei Giochi Antichi e di Strada', 'Sul prato di Valleggia si gioca con trottole, giochi in legno e sfide di strada. Tagliate Senza Frontiere ODV organizza tre serate in cui generazioni diverse si incontrano tra laboratori, spettacoli e musica.', 'festival.jpg', 'Due squadre si sfidano al tiro alla fune sul prato', 'Tre serate al campo sportivo tra giochi antichi e di strada, laboratori e spettacoli.'],
+    'erasmus' => ['Erasmus+', "Esperienze\nin Europa", 'Scambi giovanili, volontariato europeo e formazione internazionale per portare a Valleggia nuove idee e aprire la comunità all’Europa.', 'association.jpg', 'Attività internazionali di Tagliate Senza Frontiere', 'Scambi giovanili, volontariato europeo e progetti internazionali.'],
+];

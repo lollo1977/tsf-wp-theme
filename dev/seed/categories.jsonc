@@ -1,0 +1,18 @@
+// Local development seed.
+[
+  {
+    "slug": "associazione",
+    "name": "Associazione",
+    "description": "Siamo un’organizzazione di volontariato nata a Valleggia nel 2013. Organizziamo attività per far incontrare generazioni diverse e condividere il piacere di giocare."
+  },
+  {
+    "slug": "festival",
+    "name": "Festival",
+    "description": "Sul prato di Valleggia si gioca con trottole, giochi in legno e sfide di strada. Tagliate Senza Frontiere ODV organizza tre serate in cui generazioni diverse si incontrano tra laboratori, spettacoli e musica."
+  },
+  {
+    "slug": "to-play",
+    "name": "To Play",
+    "description": "Un laboratorio di comunità ideato dai giovani dell’associazione negli spazi dell’ex Casa di Riposo San Giuseppe, a Valleggia."
+  }
+]
